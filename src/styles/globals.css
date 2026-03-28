@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #0f172a;
+  --color-brand-light: #334155;
+  --color-accent: #10b981;
+}
+
+:root {
+  --bg-main: #f8fafc;
+  --text-main: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --border-color: rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #0a0a0a;
+    --text-main: #f8fafc;
+    --card-bg: rgba(23, 23, 23, 0.7);
+    --border-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  transition:
+    background 0.5s ease-in-out,
+    color 0.5s ease-in-out;
+}
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+}

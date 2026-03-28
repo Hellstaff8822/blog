@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 🛠️ Технологічний стек
 
-## Getting Started
+- **Фреймворк**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **База даних**: [Firebase Firestore](https://firebase.google.com/docs/firestore)
+- **Отримання даних**: [SWR](https://swr.vercel.app/) (Кешування та ревалідація)
+- **Управління станом**: [Zustand](https://docs.pmnd.rs/zustand/)
+- **Стилізація**: [Tailwind CSS v4](https://tailwindcss.com/) (З власною Slate & Silver палітрою)
+- **Валідація**: [Zod](https://zod.dev/) & [React Hook Form](https://react-hook-form.com/)
 
-First, run the development server:
+## 📂 Структура проекту
 
+- `src/app/`: Сторінки (Home, Post Detail) та макети.
+- `src/components/`: Основні UI компоненти (Список постів, Форми, Коментарі).
+- `src/hooks/`: Кастомні хуки для логіки та SWR.
+- `src/lib/`: Ініціалізація Firebase та допоміжні функції для запитів.
+- `src/schemas/`: Схеми валідації даних (Zod).
+- `src/store/`: Глобальний стан UI (Zustand).
+- `src/styles/`: Глобальні стилі та конфігурація тем.
+- `src/types/`: TypeScript інтерфейси.
+
+## 🧱 Основні компоненти
+
+1.  **PostList**: Динамічна сітка постів з функцією миттєвого пошуку.
+2.  **CreatePostForm**: Модальне вікно для створення нових історій з вбудованою валідацією.
+3.  **CommentsSection**: Система обговорення в реальному часі, інтегрована в сторінку поста.
+4.  **Hero Section**: Мінімалістичний заголовок, що задає тон всьому ресурсу.
+
+## 🚀 Інструкція із запуску
+
+### 1. Підготовка середовища
+Переконайтеся, що у вас встановлено Node.js (версія 18+).
+
+### 2. Встановлення залежностей
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Налаштування Firebase
+Створіть файл `.env.local` у корені проекту та додайте свої ключі:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=ваш_ключ
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=ваш_домен
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=ваш_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=ваш_bucket
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=ваш_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=ваш_app_id
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Запуск у режимі розробки
+```bash
+npm run dev
+```
+Відкрийте [http://localhost:3000](http://localhost:3000) у браузері.
 
-## Learn More
+## 🎨 Дизайн-концепція (Minimalist Slate)
 
-To learn more about Next.js, take a look at the following resources:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
